@@ -19,5 +19,7 @@ jobs:
       - name: Check secret
         env:
           TOKEN: ${{ secrets.DEMO_TOKEN }}
+          APP_TOKEN: ${{ secrets.APP_TOKEN }}
         run: |
           if [ -z "$TOKEN" ]; then echo "secret is EMPTY"; else echo "secret is present"; fi
+          if [ -z "$APP_TOKEN" ]; then echo "secret is EMPTY"; else echo "secret is present"; fi
