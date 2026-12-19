@@ -1,0 +1,35 @@
+name: Greet and check
+description: Prints a greeting and checks that a token was provided
+
+inputs:
+  name:
+    description: Who to greet
+    required: false
+    default: world
+  token:
+    description: A token to verify (passed by the caller)
+    required: true
+
+outputs:
+  token-status:
+    description: present or empty
+    value: ${{ steps.check.outputs.status }}
+
+runs:
+  using: composite
+  steps:
+    - name: Greet
+      shell: bash
+      run: echo "Hello, ${{ inputs.name }}! Running on $RUNNER_NAME"
+
+    - name: Check token
+      id: check
+      shell: bash
+      env:
+        TOKEN: ${{ inputs.token }}
+      run: |
+        if [ -z "$TOKEN" ]; then
+          echo "status=empty" >> "$GITHUB_OUTPUT"
+        else
+          echo "status=present" >> "$GITHUB_OUTPUT"
+        fi
