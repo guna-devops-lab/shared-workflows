@@ -15,3 +15,9 @@ jobs:
     runs-on: ${{ inputs.runner }}
     steps:
       - run: echo "Building on ${{ inputs.runner }}"
+
+      - name: Check secret
+        env:
+          TOKEN: ${{ secrets.DEMO_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "secret is EMPTY"; else echo "secret is present"; fi
