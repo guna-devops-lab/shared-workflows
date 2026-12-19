@@ -1,0 +1,17 @@
+name: Reusable build
+
+on:
+  workflow_call:
+    inputs:
+      runner:
+        type: string
+        default: ubuntu-latest
+    secrets:
+      DEMO_TOKEN:
+        required: false
+
+jobs:
+  build:
+    runs-on: ${{ inputs.runner }}
+    steps:
+      - run: echo "Building on ${{ inputs.runner }}"
